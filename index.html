@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>proj_earthquake_visualizer</title>
+  </head>
+  <body style="margin: 0;">
+    <header style="
+    width: 100%;
+    padding: 1rem 2%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    color: white;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    top: 0;
+    z-index: 1000;
+  ">
+    🌍 Earthquake Visualizer
+  </header>
+    <div id="root"></div>
+    <script>
+        window.addEventListener("wheel", function(e) {
+          if (e.ctrlKey) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        window.addEventListener("touchmove", function(e) {
+          if (e.scale !== undefined && e.scale !== 1) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        window.addEventListener("keydown", function(e) {
+          if ((e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "-" || e.key === "=")) {
+            e.preventDefault();
+          }
+        });
+      </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
