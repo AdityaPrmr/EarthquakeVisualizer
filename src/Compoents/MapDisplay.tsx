@@ -1,6 +1,51 @@
 import { MapContainer, TileLayer, Marker, Popup, Circle } from 'react-leaflet';
 
-const MapDisplay = ({data})=>{
+interface Geometry {
+  type: string; // "Point"
+  coordinates: [number, number, number]; // [lng, lat, depth]
+}
+
+interface Properties {
+  mag: number;
+  place: string;
+  time: number;
+  updated: number;
+  tz: number | null;
+  url: string;
+  detail: string;
+  felt: number | null;
+  cdi: number | null;
+  mmi: number | null;
+  alert: string | null;
+  status: string;
+  tsunami: number;
+  sig: number;
+  net: string;
+  code: string;
+  ids: string;
+  sources: string;
+  types: string;
+  nst: number;
+  dmin: number;
+  rms: number;
+  gap: number;
+  magType: string;
+  type: string;
+  title: string;
+}
+
+export interface MapItem {
+  type: string; // "Feature"
+  properties: Properties;
+  geometry: Geometry;
+  id: string;
+}
+
+interface MapDisplayProps {
+  data: MapItem[]; 
+}
+
+const MapDisplay: React.FC<MapDisplayProps> = ({ data }) => {
    
     const options = {
         timeZone: 'Asia/Kolkata', // IST timezone
@@ -13,10 +58,9 @@ const MapDisplay = ({data})=>{
         hour12: true
         };
 
-    
 
     return(<>
-        <MapContainer center={[0, 0]} zoom={2} minZoom={2} style={{ height: '100vh', width: '100%' }} maxBounds={[[-90, -180], [90, 180]]} scrollWheelZoom={false} maxBoundsViscosity={1.0} worldCopyJump={false}>
+        <MapContainer center={[0,0]} zoom={2} minZoom={2} style={{ height: '100vh', width: '100%' }} maxBounds={[[-90, -180], [90, 180]]} scrollWheelZoom={false} maxBoundsViscosity={1.0} worldCopyJump={false}>
             <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
             {data.map((x, index) => {
                     const coords = x.geometry.coordinates; // [lng, lat, depth]

@@ -2,7 +2,6 @@ import {
   Routes,
   Route,
   HashRouter as Router,
-  Navigate,
 } from "react-router-dom";
 import Map from "./Compoents/Map";
 import "./index.css";

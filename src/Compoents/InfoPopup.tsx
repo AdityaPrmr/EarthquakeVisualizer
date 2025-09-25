@@ -1,6 +1,11 @@
-import React from "react";
+import type { CSSProperties } from "react";
 
-const InfoPopup = ({ dis, onClose }) => {
+interface InfoPopupProps {
+  dis: boolean;
+  onClose: () => void; 
+}
+
+const InfoPopup: React.FC<InfoPopupProps> = ({ dis, onClose }) => {
   if (!dis) return null; // Don't render if false
 
   return (
@@ -33,7 +38,7 @@ const InfoPopup = ({ dis, onClose }) => {
   );
 };
 
-const styles = {
+const styles: { [key: string]: CSSProperties }= {
   overlay: {
     position: "fixed",
     top: 0, left: 0,

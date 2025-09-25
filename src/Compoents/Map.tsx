@@ -2,11 +2,54 @@ import axios from "axios";
 import { useEffect,useState } from "react";
 import MapDisplay from "./MapDisplay";
 import InfoPopup from "./InfoPopup";
+
+
+interface Geometry {
+  type: string; // "Point"
+  coordinates: [number, number, number]; // [lng, lat, depth]
+}
+
+interface Properties {
+  mag: number;
+  place: string;
+  time: number;
+  updated: number;
+  tz: number | null;
+  url: string;
+  detail: string;
+  felt: number | null;
+  cdi: number | null;
+  mmi: number | null;
+  alert: string | null;
+  status: string;
+  tsunami: number;
+  sig: number;
+  net: string;
+  code: string;
+  ids: string;
+  sources: string;
+  types: string;
+  nst: number;
+  dmin: number;
+  rms: number;
+  gap: number;
+  magType: string;
+  type: string;
+  title: string;
+}
+
+export interface MapItem {
+  type: string; // "Feature"
+  properties: Properties;
+  geometry: Geometry;
+  id: string;
+}
+
 const Map = ()=>{
     
     const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-    const [mapData,setMapData] = useState();
-    const [filteredData,setFilteredData] = useState(null);
+    const [mapData,setMapData] = useState<MapItem[]>([]); 
+    const [filteredData,setFilteredData] = useState<MapItem[] | null>(null);
     const [trigger,setTrigger] = useState(false);
     const [filters, setFilters] = useState({
         magMin: 0,
@@ -111,7 +154,7 @@ const Map = ()=>{
     };
 
     const handelFilterApply = async ()=>{
-        let tempData = [];
+        let tempData: MapItem[] = [];
         if(mapData)
         {
 
