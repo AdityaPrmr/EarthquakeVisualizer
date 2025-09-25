@@ -1,73 +1,70 @@
-# React + TypeScript + Vite
+# Earthquake Visualizer Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+This project is an interactive Earthquake Visualizer web application built using **React** and **Leaflet**. The app fetches real-time earthquake data from the **USGS Earthquake API** and displays it on a map with markers. Clicking on a marker shows detailed information about the earthquake event. The application also includes filtering options to refine the displayed results.
 
-Currently, two official plugins are available:
+## Features
+- **Interactive Map:** Displays earthquake events on a Leaflet map.
+- **Marker Details:** Click on any marker to view detailed earthquake information.
+- **Filtering:** Multiple filters to refine earthquake results (e.g., magnitude, date).
+- **Loading Spinner:** Indicates data fetching in progress.
+- **Error Handling:** Gracefully displays errors if API call fails.
+- **Empty Results Handling:** Shows appropriate messages when no data matches the filters.
+- **Responsive Design:** Optimized for both desktop and mobile views.
+- **Dark Mode Toggle:** Switch between light and dark themes.
+- **Clean Code & Comments:** Organized components with clear comments.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
+- **Framework:** React (Vite)
+- **Mapping Library:** Leaflet (via react-leaflet)
+- **Styling:** Tailwind CSS
+- **Data Fetching:** Fetch API
+- **State Management:** React useState & useEffect hooks
 
-## React Compiler
+## Installation
+1. Clone the repository:
+   ```bash
+   git clone <your-repo-url>
+   cd <repo-folder>
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open your browser at `http://localhost:5173`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Usage
+- Explore the map to see earthquake markers.
+- Click on a marker to view details.
+- Use the filter panel to refine displayed earthquakes.
+- Toggle dark mode using the switch in the navbar.
 
-## Expanding the ESLint configuration
+## Testing
+This project uses **Vitest** for unit testing.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Run Tests
+```bash
+npx vitest
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Test Coverage
+You can configure Vitest to report coverage as needed. Add tests inside the `src/tests` folder and follow the Vitest setup.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Deployment
+The app can be deployed on free hosting platforms like Vercel, Netlify, or GitHub Pages.
+- Build the project:
+  ```bash
+  npm run build
+  ```
+- Deploy the `dist` folder to your preferred hosting service.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Notes
+- Ensure that your API calls are correct and the endpoints are up-to-date.
+- Dark mode and mobile responsiveness are implemented for better UX.
+- Comments are included in all major components for clarity.
+
+

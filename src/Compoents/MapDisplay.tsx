@@ -23,45 +23,6 @@ const MapDisplay = ({data})=>{
                     return (
                     <Marker key={index} position={[coords[1], coords[0]]}>
                         <Popup>
-                            {/* <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.85rem' }}>
-                                <tbody>
-                                <tr>
-                                    <td><strong>Magnitude:</strong> {x.properties.mag}</td>
-                                    <td><strong>Place:</strong> {x.properties.place}</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Time:</strong> {new Date(x.properties.time).toLocaleString()}</td>
-                                    <td><strong>Updated:</strong> {new Date(x.properties.updated).toLocaleString()}</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Timezone:</strong> {x.properties.tz ?? 'N/A'}</td>
-                                    <td><strong>URL:</strong> <a href={x.properties.url} target="_blank">Click here</a></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Detail:</strong> <a href={x.properties.detail} target="_blank">Click here</a></td>
-                                    <td><strong>Felt:</strong> {x.properties.felt ?? 'N/A'}</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>CDI:</strong> {x.properties.cdi ?? 'N/A'}</td>
-                                    <td><strong>MMI:</strong> {x.properties.mmi ?? 'N/A'}</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Alert:</strong> {x.properties.alert ?? 'N/A'}</td>
-                                    <td><strong>Status:</strong> {x.properties.status}</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Tsunami:</strong> {x.properties.tsunami}</td>
-                                    <td><strong>Significance:</strong> {x.properties.sig}</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Net / Code / ID:</strong> {x.properties.net} / {x.properties.code} / {x.properties.id}</td>
-                                    <td><strong>Mag Type:</strong> {x.properties.magType}</td>
-                                </tr>
-                                <tr>
-                                    <td colSpan={2}><strong>Title:</strong> {x.properties.title}</td>
-                                </tr>
-                                </tbody>
-                            </table> */}
                             <div className="bg-white shadow-md rounded-lg p-6 max-w-4xl mx-auto">
                               {/* Row 1 */}
                               <div className="grid grid-cols-2 gap-4 mb-3">
